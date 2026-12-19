@@ -19,8 +19,8 @@ Fork of tobyandrews1985/basketeer: TypeScript SDK, CLI and MCP server for a pers
 
 ## Verification checklist for `hu` (update as confirmed)
 - [x] anonymous search (`search tej` works, 2026-12-19)
-- [ ] login via Brave
-- [ ] basket get/set
+- [x] login via Brave (2026-12-19)
+- [ ] basket get/set (get works on an empty basket, 2026-12-19; set untested)
 - [ ] favourites, lists
 - [ ] slots list
 - [ ] token refresh (browser); try `TESCO_AUTH=http` too
