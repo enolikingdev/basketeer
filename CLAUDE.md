@@ -21,8 +21,9 @@ Fork of tobyandrews1985/basketeer: TypeScript SDK, CLI and MCP server for a pers
 - [x] anonymous search (`search tej` works, 2026-12-19)
 - [x] login via Brave (2026-12-19)
 - [ ] basket get/set (get works on an empty basket, 2026-12-19; set untested)
-- [ ] favourites, lists
-- [ ] slots list
+- [x] favourites (works incl. Clubcard promo prices, 2026-12-19); lists get returns [] (account has no lists?), list writes untested
+- [ ] slots list: returns [] (no error) on 2026-12-19 – investigate (delivery address set? date window / HU slot query?)
+- [~] orders list returns [] (no open orders), 2026-12-19
 - [ ] token refresh (browser); try `TESCO_AUTH=http` too
 - [ ] checkout URL
 
