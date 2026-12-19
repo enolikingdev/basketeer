@@ -296,3 +296,12 @@ describe("custom market config", () => {
     expect(marketSupportNotice({ ...MARKETS.cz, code: "sk" })).toMatch(/untested and unsupported/);
   });
 });
+
+describe("hu market", () => {
+  it("resolves the Hungarian storefront", () => {
+    const hu = resolveMarket("HU");
+    expect(hu).toBe(MARKETS.hu);
+    expect(hu.currency).toBe("HUF");
+    expect(hu.timeZone).toBe("Europe/Budapest");
+  });
+});

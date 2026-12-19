@@ -61,6 +61,17 @@ export const MARKETS = {
     currency: "CZK",
     support: "community",
   },
+  hu: {
+    code: "hu",
+    region: "HU",
+    language: "hu-HU",
+    shopOrigin: "https://bevasarlas.tesco.hu",
+    accountOrigin: "https://www.tesco.hu",
+    cookieDomain: "tesco.hu",
+    timeZone: "Europe/Budapest",
+    currency: "HUF",
+    support: "community",
+  },
 } as const satisfies Record<string, Market>;
 
 export type MarketCode = keyof typeof MARKETS;

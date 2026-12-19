@@ -87,7 +87,7 @@ program
   .name("basketeer")
   .description("Typed CLI for Tesco grocery automation (basketeer).")
   .addOption(
-    new Option("--market <code>", "Tesco storefront: uk, or cz (community-maintained)")
+    new Option("--market <code>", "Tesco storefront: uk, cz or hu (cz/hu community-maintained)")
       .env("TESCO_MARKET")
       .argParser(marketArg)
       .default(DEFAULT_MARKET, "uk"),

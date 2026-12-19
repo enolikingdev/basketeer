@@ -1,0 +1,30 @@
+# basketeer (fork: magyar Tesco + Brave)
+
+Fork of tobyandrews1985/basketeer: TypeScript SDK, CLI and MCP server for a personal Tesco grocery account.
+
+## What this fork adds
+- `hu` market (bevasarlas.tesco.hu / www.tesco.hu, HUF, Europe/Budapest), community, **not yet verified live**.
+- `BASKETEER_BROWSER_PATH` env var: launch Brave (or any Chromium) instead of the Google Chrome channel for login/refresh (`src/auth/browser/playwright.ts`).
+
+## Environment
+- Runs on the user's NUC (Ubuntu), browser is Brave.
+- `export TESCO_MARKET=hu BASKETEER_BROWSER_PATH=$(which brave-browser || which brave)`
+
+## Commands
+- `npm ci`, `npm test`, `npx tsc --noEmit`
+- CLI: `npx tsx src/cli.ts search tej`, `... login`, `... basket get`
+- MCP server (stdio): `npx tsx src/mcp-server.ts`
+
+## Verification checklist for `hu` (update as confirmed)
+- [ ] anonymous search
+- [ ] login via Brave
+- [ ] basket get/set
+- [ ] favourites, lists
+- [ ] slots list
+- [ ] token refresh (browser); try `TESCO_AUTH=http` too
+- [ ] checkout URL
+
+## Rules
+- Never complete a payment; checkout stops at the payment URL by design.
+- Don't book slots, cancel or amend orders without the user's explicit OK.
+- Keep the fork's changes small so upstream merges stay easy; consider upstreaming `hu` once verified.

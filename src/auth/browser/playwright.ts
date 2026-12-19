@@ -85,7 +85,7 @@ export class BrowserAuthBackend implements AuthBackend {
     }
     const { chromium } = await this.loadPlaywright();
     const ctx = await chromium.launchPersistentContext(this.profileDir, {
-      channel: this.channel,
+      ...launchTarget(this.channel),
       headless: false,
       viewport: { width: 1280, height: 800 },
       locale: this.market.language,
@@ -132,7 +132,7 @@ export class BrowserAuthBackend implements AuthBackend {
   async refresh(_session: Session): Promise<Session> {
     const { chromium } = await this.loadPlaywright();
     const ctx = await chromium.launchPersistentContext(this.profileDir, {
-      channel: this.channel,
+      ...launchTarget(this.channel),
       headless: this.headlessRefresh,
       locale: this.market.language,
       timezoneId: this.market.timeZone,
@@ -193,4 +193,10 @@ function waitForEnter(prompt: string): Promise<void> {
     process.stdin.resume();
     process.stdin.once("data", onData);
   });
+}
+
+/** Brave/Chromium support: BASKETEER_BROWSER_PATH overrides the Chrome channel. */
+function launchTarget(channel: string): { channel?: string; executablePath?: string } {
+  const path = process.env.BASKETEER_BROWSER_PATH;
+  return path ? { executablePath: path } : { channel };
 }
